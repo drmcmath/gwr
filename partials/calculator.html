@@ -1,0 +1,53 @@
+<section id="calculator" style="padding-top: 0">
+	<div class="container">
+		<div class="kicker reveal">Instant Quote</div>
+		<h2 class="section-title reveal">Sponsorship Quote Calculator</h2>
+		<p class="section-sub reveal">
+			Enter the amount your company is considering — see instantly which tier you unlock, every benefit you
+			receive, and what your contribution funds.
+		</p>
+
+		<div class="calc-panel reveal">
+			<h3>Your contribution</h3>
+			<div class="amount-input">
+				<span>BDT</span>
+				<input id="amt" type="text" inputmode="numeric" placeholder="e.g. 8,00,000" autocomplete="off" />
+			</div>
+			<div class="presets">
+				<button data-v="500000">5 Lakh</button>
+				<button data-v="800000">8 Lakh</button>
+				<button data-v="1000000">10 Lakh</button>
+				<button data-v="1500000">15 Lakh</button>
+				<button data-v="2500000">25 Lakh</button>
+				<button data-v="3500000">35 Lakh</button>
+			</div>
+			<div class="ladder" id="ladder"></div>
+		</div>
+
+		<div class="calc-panel" id="result">
+			<div class="tier-head">
+				<div class="tier-name" id="tierName"></div>
+				<div class="badge" id="tierBadge"></div>
+			</div>
+			<div class="position" id="tierPos"></div>
+			<div class="covers" id="covers"></div>
+			<h3 style="font-size: 16px; margin-bottom: 10px">Benefits unlocked</h3>
+			<div class="benefits" id="benefits"></div>
+			<div class="upsell" id="upsell" style="display: none"></div>
+			<div class="note">
+				P.S: All tier amounts and deliverables are indicative and subject to further discussion and negotiation.
+				Each tier includes every benefit of the tiers below it. Custom packages, in-kind partnerships and media
+				partnerships are also welcome.
+			</div>
+		</div>
+
+		<div class="calc-panel" id="tooLow" style="display: none">
+			<h3>Let's design something custom</h3>
+			<p style="font-size: 13.5px; color: var(--muted)">
+				Contributions below BDT 5,00,000 fall outside the standard tiers, but we'd love to explore in-kind
+				support, prize sponsorship, kit partnerships or media collaborations. Reach out — every partner matters
+				in making history.
+			</p>
+		</div>
+	</div>
+</section>

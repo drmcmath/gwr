@@ -1,5 +1,5 @@
 const BENEFITS = [
-	['Complete Event Naming Rights ("powered by [Your Brand]")', [1, 0, 0, 0, 0, 0]],
+	['Complete Event Naming Rights (“powered by [Your Brand]”)', [1, 0, 0, 0, 0, 0]],
 	['Ultimate GWR Backdrop Placement — center logo', [1, 1, 0, 0, 0, 0]],
 	['Permanent Academic Association — all 5,750 certificates', [1, 1, 0, 0, 0, 0]],
 	['Special Guest Seat at opening & closing ceremonies', [1, 1, 1, 0, 0, 0]],
@@ -18,7 +18,7 @@ const TIERS = [
 	{
 		i: 0,
 		name: 'POWERED BY',
-		short: 'POWERED BY',
+		short: 'POWERED',
 		min: 3500000,
 		gold: true,
 		badge: 'TITLE SPONSOR',
@@ -38,7 +38,7 @@ const TIERS = [
 	{
 		i: 2,
 		name: 'CO-POWERED BY',
-		short: 'CO-POWERED BY',
+		short: 'CO-POWERED',
 		min: 1500000,
 		gold: false,
 		badge: 'PLATINUM',
@@ -77,84 +77,136 @@ const TIERS = [
 	},
 ];
 
-function setHidden(element, hidden) {
-	if (element) element.hidden = hidden;
-}
-
-function formatBDT(value) {
-	let number = String(Math.floor(value));
-	const last3 = number.slice(-3);
-	const rest = number.slice(0, -3);
+const fmtBD = (n) => {
+	const s = String(Math.floor(n)),
+		last3 = s.slice(-3),
+		rest = s.slice(0, -3);
 	return (rest ? rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' : '') + last3;
+};
+const lakh = (n) => (n / 100000).toLocaleString('en-US', { maximumFractionDigits: 1 });
+
+function buildMatrix() {
+	const heads = [
+		'POWERED BY|35,00,000',
+		'OFFICIAL PARTNER|25,00,000',
+		'CO-POWERED|15,00,000',
+		'GOLD|10,00,000',
+		'SILVER|8,00,000',
+		'BRONZE|5,00,000',
+	];
+	let html =
+		'<tr><th>BENEFIT</th>' +
+		heads
+			.map((h) => {
+				const [n, a] = h.split('|');
+				return '<th>' + n + '<small>' + a + '</small></th>';
+			})
+			.join('') +
+		'</tr>';
+	BENEFITS.forEach(([label, flags]) => {
+		html +=
+			'<tr><td>' +
+			label +
+			'</td>' +
+			flags.map((v) => '<td class="' + (v ? 'y' : 'n') + '">' + (v ? '✓' : '–') + '</td>').join('') +
+			'</tr>';
+	});
+	document.getElementById('matrixTable').innerHTML = html;
+
+	const SHORT = ['POWERED', 'OFFICIAL', 'CO-POW', 'GOLD', 'SILVER', 'BRONZE'];
+	let cards = '';
+	BENEFITS.forEach(([label, flags]) => {
+		cards +=
+			'<div class="m-card"><div class="lbl">' +
+			label +
+			'</div><div class="m-tiers">' +
+			flags.map((v, i) => '<span class="m-badge' + (v ? '' : ' off') + '">' + SHORT[i] + '</span>').join('') +
+			'</div></div>';
+	});
+	document.getElementById('matrixCards').innerHTML = cards;
 }
 
-function formatLakh(value) {
-	return (value / 100000).toLocaleString('en-US', { maximumFractionDigits: 1 });
-}
+function initCalculator() {
+	const ladder = document.getElementById('ladder');
+	const amtInput = document.getElementById('amt');
 
-function isKeyBenefit(flags) {
-	return flags[4] === 1 || flags[5] === 1;
-}
+	[...TIERS].reverse().forEach((t) => {
+		const d = document.createElement('button');
+		d.type = 'button';
+		d.className = 'rung';
+		d.id = 'rung-' + t.i;
+		d.innerHTML = t.short + '<small>' + lakh(t.min) + 'L+</small>';
+		d.addEventListener('click', () => setAmt(t.min));
+		ladder.appendChild(d);
+	});
 
-export function setupCalculator() {
-	const calcLadder = document.getElementById('calc-ladder');
-	const calcAmtInput = document.getElementById('calc-amt');
+	document.querySelectorAll('.presets button').forEach((b) =>
+		b.addEventListener('click', () => {
+			amtInput.value = fmtBD(+b.dataset.v);
+			update();
+		}),
+	);
+	amtInput.addEventListener('input', () => {
+		const digits = amtInput.value.replace(/[^0-9]/g, '');
+		amtInput.value = digits ? fmtBD(+digits) : '';
+		update();
+	});
 
-	if (!calcLadder || !calcAmtInput) return;
-
-	const calcResult = document.getElementById('calc-result');
-	const calcTooLow = document.getElementById('calc-tooLow');
-	const calcIdle = document.getElementById('calc-idle');
-	const calcTierName = document.getElementById('calc-tierName');
-	const calcTierPos = document.getElementById('calc-tierPos');
-	const calcCovers = document.getElementById('calc-covers');
-	const calcBenefits = document.getElementById('calc-benefits');
-	const calcUpsell = document.getElementById('calc-upsell');
-
-	const setLadderVertical = (vertical) => {
-		calcLadder.classList.toggle('calc-ladder--vertical', vertical);
-	};
-
-	const setAmt = (value) => {
-		calcAmtInput.value = formatBDT(value);
+	window.setAmt = function (v) {
+		amtInput.value = fmtBD(v);
 		update();
 	};
 
-	const renderTier = (tier, value) => {
-		calcTierName.textContent = tier.name;
-		calcTierName.className = 'tier-name' + (tier.gold ? ' gold-tier' : '');
-		calcTierPos.textContent = tier.pos;
-		calcCovers.innerHTML = tier.covers;
+	function update() {
+		const v = +(amtInput.value.replace(/[^0-9]/g, '') || 0);
+		const res = document.getElementById('result'),
+			low = document.getElementById('tooLow');
+		TIERS.forEach((t) => (document.getElementById('rung-' + t.i).className = 'rung'));
+		if (!v) {
+			res.style.display = 'none';
+			low.style.display = 'none';
+			return;
+		}
 
-		calcBenefits.innerHTML = '';
-		const sortedBenefits = [...BENEFITS].sort((a, b) => {
-			const aKey = isKeyBenefit(a[1]);
-			const bKey = isKeyBenefit(b[1]);
-			if (aKey && !bKey) return -1;
-			if (!aKey && bKey) return 1;
-			const aOn = a[1][tier.i] === 1;
-			const bOn = b[1][tier.i] === 1;
-			if (aOn && !bOn) return -1;
-			if (!aOn && bOn) return 1;
-			return 0;
+		const tier = TIERS.find((t) => v >= t.min);
+		if (!tier) {
+			res.style.display = 'none';
+			low.style.display = 'block';
+			return;
+		}
+
+		low.style.display = 'none';
+		res.style.display = 'block';
+		TIERS.forEach((t) => {
+			const el = document.getElementById('rung-' + t.i);
+			if (t.min < tier.min) el.classList.add('hit');
+			if (t.i === tier.i) el.classList.add('current');
 		});
+		document.getElementById('tierName').textContent = tier.name;
+		document.getElementById('tierName').className = 'tier-name' + (tier.gold ? ' gold-tier' : '');
+		document.getElementById('tierBadge').textContent = tier.badge + '  ·  BDT ' + fmtBD(v);
+		document.getElementById('tierPos').textContent = tier.pos;
+		document.getElementById('covers').innerHTML = tier.covers;
 
-		sortedBenefits.forEach(([label, flags]) => {
+		const list = document.getElementById('benefits');
+		list.innerHTML = '';
+		BENEFITS.forEach(([label, flags]) => {
 			const on = flags[tier.i] === 1;
-			const item = document.createElement('div');
-			item.className = 'benefit ' + (on ? 'on' : 'off');
-			item.innerHTML = '<span class="mark">' + (on ? '✓' : '–') + '</span><span>' + label + '</span>';
-			calcBenefits.appendChild(item);
+			const d = document.createElement('div');
+			d.className = 'benefit ' + (on ? 'on' : 'off');
+			d.innerHTML = '<span class="mark">' + (on ? '✓' : '–') + '</span><span>' + label + '</span>';
+			list.appendChild(d);
 		});
 
-		const next = TIERS.filter((entry) => entry.min > value).pop();
+		const upsell = document.getElementById('upsell');
+		const next = TIERS.filter((t) => t.min > v).pop();
 		if (next) {
-			const gained = BENEFITS.filter(([_, flags]) => flags[next.i] === 1 && flags[tier.i] === 0);
-			const gap = next.min - value;
-			setHidden(calcUpsell, false);
-			calcUpsell.innerHTML =
+			const gained = BENEFITS.filter(([_, f]) => f[next.i] === 1 && f[tier.i] === 0);
+			const gap = next.min - v;
+			upsell.style.display = 'block';
+			upsell.innerHTML =
 				'Add <b>BDT ' +
-				formatBDT(gap) +
+				fmtBD(gap) +
 				'</b> to unlock <b>' +
 				next.name +
 				'</b>' +
@@ -167,95 +219,15 @@ export function setupCalculator() {
 					gained[0][0].split(' — ')[0].toLowerCase()
 				:	'') +
 				'.' +
-				'<br>' +
-				'<button type="button" data-set-amount="' +
+				'<button onclick="setAmt(' +
 				next.min +
-				'">See ' +
+				')">See ' +
 				next.short +
 				' →</button>';
 		} else {
-			setHidden(calcUpsell, false);
-			calcUpsell.innerHTML =
+			upsell.style.display = 'block';
+			upsell.innerHTML =
 				"You're at the summit — <b>every benefit unlocked</b>, including complete event naming rights. The 3rd DRMC National Math Summit 2026, <b>powered by you</b>.";
 		}
-	};
-
-	const update = () => {
-		const value = +(calcAmtInput.value.replace(/[^0-9]/g, '') || 0);
-
-		TIERS.forEach((tier) => {
-			const rung = document.getElementById('calc-rung-' + tier.i);
-			if (rung) {
-				rung.className = 'calc-rung';
-			}
-		});
-
-		if (!value) {
-			setLadderVertical(false);
-			setHidden(calcResult, true);
-			setHidden(calcTooLow, true);
-			setHidden(calcIdle, false);
-			setHidden(calcUpsell, true);
-			return;
-		}
-
-		setHidden(calcIdle, true);
-
-		const tier = TIERS.find((entry) => value >= entry.min);
-		if (!tier) {
-			setHidden(calcResult, true);
-			setHidden(calcTooLow, false);
-			setHidden(calcUpsell, true);
-			return;
-		}
-
-		setHidden(calcTooLow, true);
-		setHidden(calcResult, false);
-
-		TIERS.forEach((entry) => {
-			const rung = document.getElementById('calc-rung-' + entry.i);
-			if (!rung) return;
-			if (entry.min < tier.min) rung.classList.add('hit');
-			if (entry.i === tier.i) rung.classList.add('current');
-		});
-
-		renderTier(tier, value);
-	};
-
-	[...TIERS].reverse().forEach((tier) => {
-		const button = document.createElement('button');
-		button.type = 'button';
-		button.className = 'calc-rung';
-		button.id = 'calc-rung-' + tier.i;
-		button.innerHTML = tier.short + '<small>' + formatLakh(tier.min) + 'L+</small>';
-		button.addEventListener('click', () => {
-			setLadderVertical(true);
-			setAmt(tier.min);
-		});
-		calcLadder.appendChild(button);
-	});
-
-	document.querySelectorAll('.calc-preset').forEach((button) => {
-		button.addEventListener('click', () => {
-			setLadderVertical(true);
-			calcAmtInput.value = formatBDT(+button.dataset.v);
-			update();
-		});
-	});
-
-	calcAmtInput.addEventListener('input', () => {
-		setLadderVertical(true);
-		const digits = calcAmtInput.value.replace(/[^0-9]/g, '');
-		calcAmtInput.value = digits ? formatBDT(+digits) : '';
-		update();
-	});
-
-	calcResult?.addEventListener('click', (event) => {
-		const button = event.target.closest('[data-set-amount]');
-		if (!button) return;
-		setAmt(+button.dataset.setAmount);
-	});
-
-	setLadderVertical(false);
-	update();
+	}
 }
