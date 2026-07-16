@@ -1,0 +1,126 @@
+/* =====================================================
+   investment.css — split from styles.css (load order matters)
+   ===================================================== */
+
+/* ---------- investment ---------- */
+.inv-tables {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 22px;
+	margin-bottom: 22px;
+}
+table.inv {
+	border-collapse: collapse;
+	width: 100%;
+	background: var(--card);
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+	font-size: 13px;
+}
+.inv th {
+	background: var(--petrol);
+	color: #fff;
+	padding: 10px 14px;
+	text-align: left;
+	font-size: 12px;
+}
+.inv th:last-child,
+.inv td:last-child {
+	text-align: right;
+}
+.inv td {
+	padding: 8px 14px;
+	border-top: 1px solid var(--line);
+}
+.inv tr.total td {
+	background: #efebdd;
+	font-weight: 700;
+}
+.fx-note {
+	font-size: 11px;
+	font-style: italic;
+	color: var(--muted);
+	margin-top: 8px;
+}
+.grand {
+	background: linear-gradient(120deg, var(--petrol-d), var(--petrol));
+	border-radius: 12px;
+	padding: 20px 26px;
+	display: flex;
+	align-items: baseline;
+	gap: 16px;
+	flex-wrap: wrap;
+	color: #fff;
+	margin-bottom: 22px;
+}
+.grand .label {
+	font-weight: 700;
+	font-size: 15px;
+}
+.grand .val {
+	font-family: 'Playfair Display', serif;
+	font-weight: 900;
+	font-size: 26px;
+	color: var(--gold-l);
+}
+details.budget {
+	background: var(--card);
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+	margin-bottom: 14px;
+	overflow: hidden;
+}
+details.budget summary {
+	cursor: pointer;
+	padding: 16px 22px;
+	font-weight: 700;
+	font-size: 14px;
+	color: var(--petrol);
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	transition: background 0.2s;
+}
+details.budget summary:hover {
+	background: #f3efe2;
+}
+details.budget summary::after {
+	content: '+';
+	font-size: 20px;
+	color: var(--gold);
+	transition: transform 0.25s;
+}
+details.budget[open] summary::after {
+	transform: rotate(45deg);
+}
+details.budget .inner {
+	padding: 0 22px 20px;
+	overflow-x: auto;
+}
+table.detail {
+	border-collapse: collapse;
+	width: 100%;
+	min-width: 520px;
+	font-size: 12.5px;
+}
+.detail th {
+	background: var(--purple);
+	color: #fff;
+	padding: 8px 10px;
+	text-align: left;
+	font-size: 11.5px;
+}
+.detail th:not(:first-child),
+.detail td:not(:first-child) {
+	text-align: right;
+}
+.detail td {
+	padding: 7px 10px;
+	border-top: 1px solid var(--line);
+}
+.detail tr.cat td {
+	background: #efebdd;
+	font-weight: 700;
+}

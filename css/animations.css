@@ -1,0 +1,37 @@
+/* =====================================================
+   animations.css — split from styles.css (load order matters)
+   ===================================================== */
+
+/* ---------- reveal ---------- */
+.reveal {
+	opacity: 0;
+	transform: translateY(26px);
+	transition:
+		opacity 0.7s ease,
+		transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.reveal.vis {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+	.orb,
+	.sym,
+	.hero-gwr,
+	.arrow,
+	.ticker-track,
+	.tier.featured::before {
+		animation: none !important;
+		transition: none !important;
+	}
+	.bar .fill {
+		transition: none;
+		transform: scaleY(1);
+	}
+}

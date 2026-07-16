@@ -1,0 +1,30 @@
+/* =====================================================
+   reach.css — split from styles.css (load order matters)
+   ===================================================== */
+
+/* ---------- reach ---------- */
+#reach {
+	overflow: hidden;
+}
+.reach-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 30px;
+}
+.reach-grid .num {
+	font-family: 'Playfair Display', serif;
+	font-size: 48px;
+	font-weight: 900;
+	color: var(--gold-l);
+}
+.reach-grid .lbl {
+	color: var(--ice);
+	font-size: 13px;
+	margin-top: 6px;
+}
+.reach-foot {
+	margin-top: 34px;
+	color: #8fb4c0;
+	font-style: italic;
+	font-size: 14px;
+}

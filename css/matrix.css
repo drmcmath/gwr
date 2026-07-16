@@ -1,0 +1,101 @@
+/* =====================================================
+   matrix.css — split from styles.css (load order matters)
+   ===================================================== */
+
+/* ---------- matrix ---------- */
+.matrix-wrap {
+	overflow-x: auto;
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+}
+table.matrix {
+	border-collapse: collapse;
+	width: 100%;
+	min-width: 760px;
+	background: var(--card);
+	font-size: 12.5px;
+}
+.matrix th {
+	background: var(--petrol);
+	color: #fff;
+	font-size: 11px;
+	padding: 10px 8px;
+	text-align: center;
+	font-weight: 700;
+	line-height: 1.35;
+}
+.matrix th:first-child {
+	text-align: left;
+	padding-left: 14px;
+	min-width: 230px;
+}
+.matrix th small {
+	display: block;
+	font-weight: 600;
+	color: var(--gold-l);
+}
+.matrix td {
+	border-top: 1px solid var(--line);
+	padding: 9px 8px;
+	text-align: center;
+}
+.matrix td:first-child {
+	text-align: left;
+	padding-left: 14px;
+}
+.matrix tr {
+	transition: background 0.2s;
+}
+.matrix tbody tr:hover {
+	background: #f3efe2;
+}
+.matrix .y {
+	color: var(--petrol);
+	font-weight: 700;
+}
+.matrix-cards {
+	display: none;
+}
+@media (max-width: 768px) {
+	.matrix-wrap {
+		display: none;
+	}
+	.matrix-cards {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.m-card {
+		background: var(--card);
+		border-radius: 12px;
+		padding: 14px 16px;
+		box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+	}
+	.m-card .lbl {
+		font-size: 12.5px;
+		font-weight: 600;
+		margin-bottom: 9px;
+	}
+	.m-tiers {
+		display: flex;
+		gap: 5px;
+		flex-wrap: wrap;
+	}
+	.m-badge {
+		font-size: 9.5px;
+		font-weight: 700;
+		padding: 5px 8px;
+		border-radius: 6px;
+		background: var(--petrol);
+		color: #fff;
+		letter-spacing: 0.3px;
+	}
+	.m-badge.off {
+		background: #e2ddca;
+		color: #b0aa95;
+		text-decoration: line-through;
+	}
+}
+.matrix .n {
+	color: #b9b2a0;
+}

@@ -1,0 +1,232 @@
+/* =====================================================
+   calculator.css — split from styles.css (load order matters)
+   ===================================================== */
+
+/* ---------- calculator ---------- */
+.calc-panel {
+	background: var(--card);
+	border-radius: 14px;
+	padding: 26px 30px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+	margin-bottom: 22px;
+}
+.calc-panel h3 {
+	font-size: 20px;
+	margin-bottom: 14px;
+}
+.amount-input {
+	display: flex;
+	align-items: center;
+	background: #fff;
+	border: 2px solid var(--petrol);
+	border-radius: 10px;
+	overflow: hidden;
+	max-width: 420px;
+	transition: box-shadow 0.2s;
+}
+.amount-input:focus-within {
+	box-shadow: 0 0 0 4px rgba(190, 143, 20, 0.25);
+}
+.amount-input span {
+	background: var(--petrol);
+	color: #fff;
+	padding: 13px 14px;
+	font-weight: 700;
+	font-size: 14px;
+}
+.amount-input input {
+	border: none;
+	outline: none;
+	font-size: 19px;
+	font-weight: 700;
+	padding: 11px 14px;
+	width: 100%;
+	font-family: 'Montserrat', sans-serif;
+	color: var(--ink);
+	background: #fff;
+}
+.presets {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-top: 14px;
+}
+.presets button {
+	border: 1.5px solid var(--petrol);
+	background: transparent;
+	color: var(--petrol);
+	border-radius: 20px;
+	padding: 7px 14px;
+	font-family: 'Montserrat', sans-serif;
+	font-weight: 600;
+	font-size: 12.5px;
+	cursor: pointer;
+	transition: 0.15s;
+}
+.presets button:hover {
+	background: var(--petrol);
+	color: #fff;
+	transform: translateY(-2px);
+}
+.ladder {
+	display: flex;
+	gap: 6px;
+	margin: 18px 0 4px;
+}
+.rung {
+	flex: 1;
+	text-align: center;
+	padding: 9px 4px;
+	border-radius: 8px;
+	background: #e2ddca;
+	color: var(--muted);
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.4px;
+	transition: 0.2s;
+	border: none;
+	font-family: 'Montserrat', sans-serif;
+	cursor: pointer;
+}
+.rung:hover {
+	background: #d3cdb4;
+	transform: translateY(-2px);
+}
+.rung.hit:hover,
+.rung.current:hover {
+	filter: brightness(1.12);
+}
+.rung small {
+	display: block;
+	font-weight: 600;
+	font-size: 9.5px;
+	letter-spacing: 0;
+	margin-top: 2px;
+}
+.rung.hit {
+	background: var(--petrol);
+	color: #fff;
+}
+.rung.current {
+	background: var(--gold);
+	color: #fff;
+	box-shadow: 0 3px 10px rgba(190, 143, 20, 0.45);
+}
+#result {
+	display: none;
+	animation: resultIn 0.45s ease;
+}
+@keyframes resultIn {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.tier-head {
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-bottom: 4px;
+}
+.tier-name {
+	font-family: 'Playfair Display', serif;
+	font-size: 30px;
+	font-weight: 900;
+	color: var(--petrol);
+}
+.tier-name.gold-tier {
+	color: var(--gold);
+}
+.badge {
+	background: var(--purple);
+	color: #fff;
+	border-radius: 6px;
+	padding: 4px 12px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+}
+.position {
+	color: var(--muted);
+	font-style: italic;
+	font-size: 13.5px;
+	margin-bottom: 16px;
+}
+.covers {
+	background: #f3efe2;
+	border-radius: 10px;
+	padding: 14px 18px;
+	font-size: 13.5px;
+	margin-bottom: 18px;
+}
+.covers b {
+	color: var(--petrol);
+}
+.benefits {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 7px 22px;
+}
+.benefit {
+	display: flex;
+	gap: 9px;
+	font-size: 13px;
+	align-items: flex-start;
+	padding: 3px 0;
+}
+.benefit .mark {
+	font-weight: 700;
+	width: 16px;
+	flex-shrink: 0;
+}
+.benefit.on .mark {
+	color: var(--petrol);
+}
+.benefit.on {
+	color: var(--ink);
+}
+.benefit.off {
+	color: #a9a494;
+}
+.benefit.off .mark {
+	color: #c4bea9;
+}
+.upsell {
+	margin-top: 18px;
+	background: var(--petrol-d);
+	color: #fff;
+	border-radius: 10px;
+	padding: 15px 18px;
+	font-size: 13.5px;
+}
+.upsell b {
+	color: var(--gold-l);
+}
+.upsell button {
+	margin-left: 10px;
+	background: var(--gold);
+	border: none;
+	color: #fff;
+	font-family: 'Montserrat', sans-serif;
+	font-weight: 700;
+	font-size: 12px;
+	border-radius: 16px;
+	padding: 6px 13px;
+	cursor: pointer;
+	transition: 0.15s;
+}
+.upsell button:hover {
+	background: var(--gold-l);
+	color: var(--petrol-d);
+}
+.note {
+	font-size: 11.5px;
+	color: var(--muted);
+	font-style: italic;
+	margin-top: 16px;
+}

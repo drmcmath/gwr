@@ -1,0 +1,112 @@
+/* =====================================================
+   base.css — split from styles.css (load order matters)
+   ===================================================== */
+
+:root {
+	--petrol-d: #01293c;
+	--petrol: #07425a;
+	--petrol-2: #0a3a50;
+	--purple: #351c75;
+	--gold: #be8f14;
+	--gold-l: #f4c542;
+	--ice: #bfd9e2;
+	--bg: #ece8da;
+	--ink: #17313e;
+	--muted: #5d6e74;
+	--card: #fffef8;
+	--line: #d8d2bd;
+}
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+	background: var(--bg);
+	font-family: 'Montserrat', sans-serif;
+	color: var(--ink);
+	line-height: 1.55;
+	overflow-x: hidden;
+}
+/* parchment grain over the whole page */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1000;
+	opacity: 0.5;
+	mix-blend-mode: multiply;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.45 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1,
+h2,
+h3 {
+	font-family: 'Playfair Display', serif;
+	color: var(--petrol);
+	line-height: 1.15;
+}
+img {
+	display: block;
+}
+a {
+	color: inherit;
+}
+.container {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 0 22px;
+	position: relative;
+	z-index: 2;
+}
+section {
+	padding: 72px 0;
+	position: relative;
+}
+.kicker {
+	color: var(--gold);
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	margin-bottom: 10px;
+}
+.section-title {
+	font-size: 34px;
+	font-weight: 700;
+	margin-bottom: 14px;
+}
+.section-sub {
+	color: var(--muted);
+	font-size: 15px;
+	max-width: 640px;
+	margin-bottom: 36px;
+}
+.dark {
+	background: var(--petrol-d);
+	color: #fff;
+}
+.dark h2,
+.dark h3 {
+	color: #fff;
+}
+.dark .section-sub {
+	color: var(--ice);
+}
+/* giant watermark symbols behind light sections */
+.wm {
+	position: absolute;
+	font-family: 'Playfair Display', serif;
+	font-weight: 900;
+	color: rgba(7, 66, 90, 0.055);
+	pointer-events: none;
+	user-select: none;
+	line-height: 1;
+	z-index: 1;
+}
+.dark .wm {
+	color: rgba(244, 197, 66, 0.05);
+}
