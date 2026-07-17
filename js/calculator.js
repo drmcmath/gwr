@@ -10,7 +10,7 @@ const BENEFITS = [
 	['Logistical Kit Ownership — all 5,750+ ID cards', [1, 1, 1, 0, 0, 0]],
 	['Volunteer & Organizer Apparel Branding', [1, 1, 1, 1, 0, 0]],
 	['Continuous Digital Screen Exposure — audience LEDs', [1, 1, 1, 1, 1, 0]],
-	['Campus Pandal, Banner & Festoon Allocation', [1, 1, 1, 1, 1, 1]],
+	['Campus Banner, Festoon & Poster Allocation', [1, 1, 1, 1, 1, 1]],
 	['Strategic Digital & Social Campaigns', [1, 1, 1, 1, 1, 1]],
 ];
 
